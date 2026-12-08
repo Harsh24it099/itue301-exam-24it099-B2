@@ -102,6 +102,27 @@ const getMyAppointments = async (req, res, next) => {
 };
 
 /**
+ * GET /api/v1/appointments
+ * Doctor-only endpoint to view all clinic appointments for the Doctor Panel.
+ */
+const getAllAppointments = async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .sort({ date: -1 })
+      .populate('doctorId', 'name specialization')
+      .populate('patientId', 'name email phone');
+
+    return res.status(200).json({
+      success: true,
+      message: 'All appointments fetched successfully',
+      data: appointments,
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
+/**
  * PATCH /api/v1/appointments/:id/cancel
  * Cancels a booked appointment belonging to the requesting patient.
  */
@@ -200,6 +221,7 @@ const updateAppointmentStatus = async (req, res, next) => {
 module.exports = {
   createAppointment,
   getMyAppointments,
+  getAllAppointments,
   cancelAppointment,
   updateAppointmentStatus,
 };

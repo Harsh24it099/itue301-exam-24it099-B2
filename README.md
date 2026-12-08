@@ -64,7 +64,7 @@ MediSlot exposes noun-based resource URIs (`/api/v1/doctors`, `/api/v1/appointme
 | Build Mode | Main JS Bundle | DoctorPanel Chunk | Total JS |
 | --- | --- | --- | --- |
 | Static `DoctorPanel` import | `dist/assets/index-B4kWbsfp.js` — **173.98 kB** (gzip: 56.29 kB) | Included in main bundle | **173.98 kB** |
-| `React.lazy` + `Suspense` | `dist/assets/index-DC15FJvy.js` — **174.94 kB** (gzip: 56.76 kB) | `dist/assets/DoctorPanel-B-FIVOYJ.js` — **0.31 kB** (gzip: 0.23 kB) | **175.25 kB** |
+| `React.lazy` + `Suspense` | `dist/assets/index-C-lWQtki.js` — **175.03 kB** (gzip: 56.80 kB) | `dist/assets/DoctorPanel-D9FRmOtR.js` — **3.71 kB** (gzip: 1.50 kB) | **178.74 kB** |
 
 *(With `React.lazy`, `DoctorPanel` is split into its own chunk so patient browsers only download it when navigating to `/doctor`; Vite's tiny dynamic-import preload helper accounts for the ~1 kB overhead on the main chunk.)*
 
